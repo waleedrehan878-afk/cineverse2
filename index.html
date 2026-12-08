@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CineVerse — discover and play films you have permission to stream.">
+  <title>CineVerse — Watch legally</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span>CineVerse</a>
+    <nav><a class="active" href="#library">Discover</a><a href="#player">Player</a><a href="#add">Add a video</a></nav>
+    <span class="tag">OPEN-CONTENT EDITION</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR NEXT WATCH STARTS HERE</p>
+        <h1>Stories worth<br><span>pressing play on.</span></h1>
+        <p class="sub">A movie-night library for films you can legally stream. Choose a title below or add a video link you have permission to use.</p>
+        <a class="primary" href="#library">Explore the library <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="play-symbol">▶</div><div class="art-caption">CINEVERSE<br><small>INDEPENDENT STORIES</small></div></div>
+    </section>
+
+    <section class="player-section" id="player">
+      <div class="section-heading"><div><p class="eyebrow">NOW PLAYING</p><h2 id="nowTitle">Select a film</h2></div><span id="playerStatus" class="status">READY</span></div>
+      <div class="video-shell">
+        <video id="videoPlayer" controls playsinline preload="metadata" poster="">
+          Your browser does not support HTML video.
+        </video>
+        <div id="emptyPlayer" class="empty-player"><div class="big-play">▶</div><p>Pick a title from the library to start watching</p></div>
+      </div>
+      <p id="videoNote" class="video-note">Only use video files or streams that you own, have permission to use, or are clearly licensed for streaming.</p>
+    </section>
+
+    <section id="library" class="library">
+      <div class="section-heading"><div><p class="eyebrow">HAND-PICKED STARTERS</p><h2>Watch something good</h2></div><input id="search" class="search" type="search" placeholder="Search the library…" aria-label="Search library"></div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="All">All</button>
+        <button class="filter" data-filter="Animation">Animation</button>
+        <button class="filter" data-filter="Short film">Short films</button>
+        <button class="filter" data-filter="Demo">Demo</button>
+      </div>
+      <div class="cards" id="cards"></div>
+      <p class="smallprint">Starter library contains a demo video and sample entries. It is not a catalogue of 1,000 licensed films or TV episodes.</p>
+    </section>
+
+    <section class="add-section" id="add">
+      <div><p class="eyebrow">EXPAND YOUR LIBRARY</p><h2>Add a video you’re allowed to stream</h2><p class="sub">Paste a direct MP4 or WebM video URL. A normal webpage link (such as a film’s homepage) will not work in this player.</p></div>
+      <form id="addForm">
+        <label for="videoName">Title</label><input id="videoName" required maxlength="80" placeholder="e.g. My short film">
+        <label for="videoUrl">Direct video URL</label><input id="videoUrl" type="url" required placeholder="https://example.com/video.mp4">
+        <label for="videoGenre">Category</label><select id="videoGenre"><option>Short film</option><option>Animation</option><option>Demo</option></select>
+        <button class="primary submit" type="submit">Add to my library <span>＋</span></button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">C</span>CineVerse</a><span>Discover responsibly. Stream with permission.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
